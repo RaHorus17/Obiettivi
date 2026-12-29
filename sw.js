@@ -1,5 +1,5 @@
 // Fa funzionare l'app senza connessione. Se modifichi l'app, aumenta il numero di versione.
-const CACHE = 'obiettivi-app-3';
+const CACHE = 'obiettivi-app-4';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
