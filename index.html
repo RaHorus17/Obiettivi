@@ -46,10 +46,10 @@ button:disabled{opacity:.4}
 .bar i{display:block;height:100%;background:var(--c,var(--acc));border-radius:3px}
 .empty{text-align:center;padding:48px 12px}
 nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;max-width:140px;min-height:66px;border:0;border-radius:0;background:none;padding:6px 4px;color:var(--mut);font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav button{flex:1;min-width:0;max-width:130px;min-height:66px;border:0;border-radius:0;background:none;padding:6px 1px;color:var(--mut);font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current=page]{color:var(--acc);font-weight:700}
-nav button[aria-current=page] svg{box-sizing:content-box;padding:3px 16px;margin:-3px 0;border-radius:16px;background:color-mix(in srgb,var(--acc) 18%,transparent)}
+nav button[aria-current=page] svg{box-sizing:content-box;padding:3px 14px;margin:-3px 0;border-radius:16px;background:color-mix(in srgb,var(--acc) 18%,transparent)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
 .cal.yr{grid-template-columns:repeat(4,1fr)}
 .cal span{text-align:center;font-size:13px;color:var(--mut)}
@@ -136,6 +136,15 @@ h2.sec{display:flex;justify-content:space-between;gap:12px;color:var(--ink);font
 #look summary .ico{width:38px;height:38px;font-size:20px}#look{margin-top:14px}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:24px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;width:max-content;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.act{padding:4px 6px 4px 18px;display:flex;align-items:center;gap:10px}#toast.act.on{pointer-events:auto}#toast button{min-height:44px;background:none;border:0;color:inherit;text-decoration:underline;padding:0 12px;font-weight:700}
+.sbar{display:block;position:relative;height:12px;border-radius:6px;background:var(--line);margin:10px 0 8px;overflow:hidden}.sbar i{display:block;height:100%;background:var(--c);border-radius:6px;transition:width .5s}
+.sbar u{position:absolute;top:0;bottom:0;width:2px;background:var(--mut);opacity:.6}.sbar u.on{background:var(--card);opacity:1}
+.steps{position:relative;height:20px;font-size:12px;color:var(--mut)}.steps span{position:absolute;transform:translateX(-50%);white-space:nowrap}.steps span:nth-child(1){left:25%}.steps span:nth-child(2){left:50%}.steps span:nth-child(3){left:75%}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:8px;padding:3px 9px;background:var(--line);margin-top:4px}.tag.ok{background:var(--soft)}.tag.par{background:var(--parb);color:var(--pari)}.tag.ko{background:var(--badb);color:var(--badi)}
+.hero .tag+p{margin-top:8px}
+.ask{border:2px solid var(--acc);border-radius:18px;padding:14px;margin-top:12px;background:var(--card)}.ask p{margin:0}.ask .row{margin-top:12px}.ask .row button{padding:0 8px}
+.mv{display:flex;width:100%;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 2px;text-align:left}.mv .tx{flex:1;min-width:0;overflow-wrap:anywhere}.mv .tx b,.mv .mut{display:block}.mv>b{white-space:nowrap}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mut);margin-top:4px}.lg span{display:flex;align-items:center;gap:7px}.lg i{width:20px}
 @keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 .fx .mark{animation:pop .35s ease-out}.fx .mark path{stroke-dasharray:24;animation:draw .35s ease-out}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -146,7 +155,7 @@ dialog{max-height:88vh;overflow:auto}
 <body>
 <main id="main"></main>
 <nav aria-label="Sezioni">
-<button data-tab="oggi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>Oggi</button><button data-tab="obiettivi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Obiettivi</button><button data-tab="storico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Storico</button><button data-tab="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>Altro</button>
+<button data-tab="oggi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>Oggi</button><button data-tab="obiettivi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Obiettivi</button><button data-tab="risparmi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h11v3"/><path d="M4 8v9a3 3 0 0 0 3 3h13V9H6a2 2 0 0 1-2-1z"/><path d="M16 14.5h.01"/></svg>Risparmi</button><button data-tab="storico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Storico</button><button data-tab="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>Altro</button>
 </nav>
 <div id="toast" role="status"></div>
 <dialog id="dlg"></dialog>
@@ -181,16 +190,194 @@ function parseNum(s){
   return /^(\d+\.?\d*|\.\d+)$/.test(s)?round(Number(s)):NaN;
 }
 const COL=['blu','arancio','viola','azzurro','rosa','marrone','grigio'];
-const ICO=['🎯','📖','🏃','🚶','🏋️','🚴','🏊','🧘','⚽','💧','🍎','🥗','💊','😴','🦷','🚭','💰','💼','💻','🎓','✍️','🌍','🎸','🎨','📷','🧹','🌱','🐶','❤️','👪','📞','✈️'];
+const ICO=['🎯','📖','🏃','🚶','🏋️','🚴','🏊','🧘','⚽','💧','🍎','🥗','💊','😴','🦷','🚭','💰','💼','💻','🎓','✍️','🌍','🎸','🎨','📷','🧹','🌱','🐶','❤️','👪','📞','✈️','🚗','🏠','🎁','🛟','💍','📱','🛋️','👶'];
 const GUESS=[['legg|libr|pagin','📖'],['corr|corsa|run','🏃'],['cammin|passi|passegg','🚶'],['palestr|pesi|allen','🏋️'],['bici|cicl','🚴'],['nuot|piscin','🏊'],['medit|yoga|respir','🧘'],['calcio|calcett|partit','⚽'],['acqua|bere','💧'],['frutt','🍎'],['diet|mangi|verdur','🥗'],['medicin|vitamin|integrat','💊'],['dorm|sonno|letto','😴'],['dent','🦷'],['fum|sigar','🚭'],['risparm|sold|euro|spes|invest','💰'],['lavor|client','💼'],['program|codic|comput','💻'],['stud|esam|cors[oi]|lezion','🎓'],['scriv|diari','✍️'],['ingles|lingu|spagnol|frances|tedesc','🌍'],['chitarr|music|piano|suon','🎸'],['disegn|dipin|pittur','🎨'],['foto','📷'],['puli|casa|ordin','🧹'],['piant|giardin|orto','🌱'],['cane|gatto','🐶'],['famigl|figli|genitor','👪'],['telefon|chiam','📞'],['viagg','✈️']];
 const guess=n=>{const g=GUESS.find(([x])=>new RegExp('(^|[^a-zà-ù])('+x+')','i').test(n)); return g?g[1]:'🎯'};
 const ico=g=>`<span class="ico" style="--c:var(--c-${g.color})" aria-hidden="true">${g.icon}</span>`;
 const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg>';
+// ===== RISPARMI =====
+// Una cifra che si accumula fino al traguardo. mode: date = entro una data, fixed = quota fissa al mese, weeks = sfida a crescere
+let svId=null, svPt=null;
+const sv=id=>db.sav.find(s=>s.id===id);
+const eur=n=>n.toLocaleString('it-IT',{style:'currency',currency:'EUR',useGrouping:'always',minimumFractionDigits:Math.abs(n%1)<.005?0:2,maximumFractionDigits:2});
+const mdiff=(a,b)=>{const x=parseK(a),y=parseK(b);return (y.getFullYear()-x.getFullYear())*12+y.getMonth()-x.getMonth()};
+const ddiff=(a,b)=>Math.round((parseK(b)-parseK(a))/864e5);
+const bal=(s,to='9999-12-31')=>round(s.moves.reduce((t,m)=>m.d<=to?t+m.a:t,s.start));
+const my=k=>fmt(parseK(k),{month:'long',year:'numeric'}), mon=k=>fmt(parseK(k),{month:'long'});
+const A_=k=>/^a/.test(mon(k))?'ad ':'a ';
+const weekSum=(s,i)=>round(s.step*i*(i+1)/2);
+// Il mese di creazione conta solo se l'obiettivo nasce nella prima metà
+function firstM(s){const m=s.created.slice(8)<='15'?s.created.slice(0,7):mk(addM(parseK(s.created),1)); return s.mode==='date'&&m>s.deadline.slice(0,7)?s.created.slice(0,7):m}
+// Situazione di oggi: per = quota del periodo, due = quanto ne manca, exp = dove si dovrebbe essere
+function plan(s){
+  const now=new Date(), t=dk(now), M=mk(now), b=bal(s), left=round(Math.max(0,s.target-b)), p={b,left,over:false};
+  let c, N, sh;
+  if(s.mode==='weeks'){
+    const raw=ddiff(s.created,t), i=raw<0?0:Math.min(s.weeks,Math.floor(raw/7)+1), end=raw>=s.weeks*7;
+    Object.assign(p,{started:i>0,i,key:'s'+i,name:'settimana '+i+' di '+s.weeks,per:round(s.step*i),over:end&&left>0,exp:end?s.target:weekSum(s,Math.max(0,i-1)),exp2:weekSum(s,i)});
+    p.due=round(Math.min(left,Math.max(0,p.exp2-b)));
+  }else{
+    const f=firstM(s), end=s.mode==='date'?s.deadline.slice(0,7):null, last=addD(now,1).getDate()===1;
+    p.started=M>=f; p.first=f; p.key=M; p.name='quota di '+mon(M); p.over=!!end&&t>s.deadline&&left>0;
+    const base=p.started?bal(s,dk(addD(parseK(M),-1))):b, need=Math.max(0,s.target-base);
+    if(end){const n=mdiff(p.started?M:f,end)+1, q=n>0?need/n:need; p.per=q>=10?Math.ceil(q-.005):Math.ceil(q*100-.01)/100; N=mdiff(f,end)+1; sh=(s.target-s.start)/N}
+    else{p.per=Math.min(s.quota,need); sh=s.quota; N=Math.ceil((s.target-s.start)/sh); p.k=Math.ceil(need/s.quota-1e-9); p.arr=mk(addM(parseK(p.started?M:f),Math.max(0,p.k-1)))}
+    p.per=round(Math.min(p.per,need)); p.due=p.started?round(Math.min(left,Math.max(0,p.per-(b-base)))):0;
+    c=Math.max(0,Math.min(N,mdiff(f,M)+(last?1:0)));
+    p.exp=round(Math.min(s.target,s.start+sh*c)); p.exp2=round(Math.min(s.target,s.start+sh*Math.min(N,c+(last||!p.started?0:1))));
+  }
+  p.ask=!p.over&&left>0&&p.due>0&&s.skip!==p.key;
+  const tol=s.mode==='weeks'?.005:1;
+  p.st=!left?['ok','Traguardo raggiunto! 🎉']:p.over?['ko','Scadenza passata: mancano '+eur(left)]:!p.started?['','Si parte '+(s.mode==='weeks'?'il '+full(parseK(s.created)):A_(p.first)+my(p.first))]:b<p.exp-tol?['par','Indietro di '+eur(round(p.exp-b))]:b>p.exp2+tol?['ok','In anticipo di '+eur(round(b-p.exp2))]:['ok','In linea'];
+  return p;
+}
+const endOf=s=>s.mode==='date'?s.deadline:s.mode==='weeks'?dk(addD(parseK(s.created),s.weeks*7-1)):dk(addM(parseK(firstM(s)),Math.ceil((s.target-s.start)/s.quota)));
+const firstDay=s=>[s.created,...s.moves.map(m=>m.d)].sort()[0];
+const late=(k,s)=>{const d=mdiff(endOf(s),k); return d>0?`, ${d===1?'1 mese':d+' mesi'} dopo la fine prevista`:d<0?`, ${d===-1?'1 mese':-d+' mesi'} prima del previsto`:', in tempo'};
+// Data di arrivo secondo il ritmo tenuto finora: serve almeno un mese di storia
+function pace(s,p){
+  const t=dk(new Date()), d=ddiff(firstDay(s),t), g=p.b-s.start; if(!p.left||d<30) return '';
+  if(g<=0) return 'Finora non risultano risparmi: senza versamenti il traguardo non si avvicina.';
+  const n=p.left/(g/d); return n>18262?'Di questo passo servono più di 50 anni.':(k=>`Finora hai messo via in media ${eur(round(g/d*30.44))} al mese. Di questo passo arrivi ${A_(k)}<b>${my(k)}</b>${s.mode==='fixed'?'':late(k,s)}.`)(mk(addD(new Date(),Math.ceil(n))));
+}
+const STEPS=[.25,.5,.75,1];
+function sbar(s,b){const w=Math.max(0,Math.min(100,b/s.target*100)); return `<span class="sbar" style="--c:var(--c-${s.color})"><i style="width:${w}%"></i>${[25,50,75].map(x=>`<u class="${w>=x?'on':''}" style="left:${x}%"></u>`).join('')}</span>`}
+const askBox=(s,p)=>!p.ask?'':`<div class="ask"><p><b>${cap(p.name)}: ${eur(p.per)}</b>${p.due<p.per-.005?`<br><span class="mut">Mancano ancora ${eur(p.due)}</span>`:p.due>p.per+.005?`<br><span class="mut">Con gli arretrati: ${eur(p.due)}</span>`:''}</p><div class="row"><button data-act="svSkip" data-id="${s.id}">${s.mode==='weeks'?'Salta settimana':'Non questo mese'}</button><button class="pri" data-act="svAdd" data-id="${s.id}" data-a="${p.due}">Versa ${eur(p.due)}</button></div></div>`;
+function vRisparmi(){
+  const s=sv(svId); if(s) return vSav(s); svId=null;
+  const a=db.sav.filter(s=>!s.archived), z=db.sav.filter(s=>s.archived);
+  let h=`<div class="top"><div><h1>Risparmi</h1></div><button class="pri" data-act="svNew">Nuovo</button></div>`;
+  if(!db.sav.length) return h+'<div class="empty"><p style="font-size:48px;margin:0">💰</p><p>Scegli una cifra da mettere da parte, per esempio 2.000 € entro la fine dell\'anno prossimo.</p><button class="pri" data-act="svNew">Crea un risparmio</button></div>';
+  const row=s=>{const p=plan(s); return `<button class="item sv" data-act="svOpen" data-id="${s.id}">${ico(s)}<span class="tx"><span class="nm"><b>${esc(s.name)}</b><span class="mut">${Math.floor(Math.min(1,p.b/s.target)*100)}%</span></span><span class="mut">${eur(p.b)} di ${eur(s.target)}</span>${sbar(s,p.b)}<span class="tag ${p.st[0]}">${p.st[1]}</span></span></button>`};
+  if(a.length>1){const b=round(a.reduce((t,s)=>t+bal(s),0)), t=a.reduce((x,s)=>x+s.target,0); h+=`<div class="hero"><div><p class="mut" style="margin:0">Da parte in totale</p><b style="font-size:30px">${eur(b)}</b><p class="mut">su ${eur(round(t))}, in ${a.length} obiettivi</p></div></div>`}
+  return h+'<div style="height:16px"></div>'+a.map(row).join('')+(z.length?'<h2>Archiviati</h2>'+z.map(row).join(''):'');
+}
+function vSav(s){
+  const p=plan(s), used={}; s.moves.forEach(m=>{if(m.a>0) used[m.a]=(used[m.a]||0)+1});
+  const quick=[...new Set([...Object.keys(used).filter(a=>used[a]>1).sort((a,b)=>used[b]-used[a]).map(Number),20,50,100])].slice(0,3).sort((a,b)=>a-b);
+  const nx=STEPS.find(x=>p.b<s.target*x-.004), ms=[...s.moves].sort((a,b)=>a.d<b.d||(a.d===b.d&&a.id<b.id)?1:-1), pc=pace(s,p);
+  const how=s.mode==='date'?`Entro il ${full(parseK(s.deadline))}`:s.mode==='fixed'?`${eur(s.quota)} al mese`:`Sfida di ${s.weeks} settimane, fino al ${full(parseK(endOf(s)))}`;
+  const nextQ=p.left&&!p.over?(s.mode==='fixed'?`Con ${eur(s.quota)} al mese arrivi ${A_(p.arr)}<b>${my(p.arr)}</b>.`:s.mode==='date'&&!p.started?`Da ${mon(p.first)} servono <b>${eur(p.per)}</b> al mese.`:s.mode==='date'&&!p.due&&s.deadline.slice(0,7)>p.key?(n=>`Quota di questo mese versata. Dal prossimo servono circa <b>${eur(Math.ceil(p.left/n))}</b> al mese.`)(mdiff(p.key,s.deadline)):''):'';
+  return `<div class="top"><button class="sq" data-act="svBack" aria-label="Torna ai risparmi">‹</button><div><h1 style="font-size:22px;overflow-wrap:anywhere">${s.icon} ${esc(s.name)}</h1></div><button data-act="svEdit" data-id="${s.id}">Modifica</button></div>
+  <div class="hero" style="display:block"><b style="font-size:32px">${eur(p.b)}</b><p class="mut" style="margin:0">di ${eur(s.target)}${p.left?', mancano '+eur(p.left):''}</p>${sbar(s,p.b)}<div class="steps" aria-hidden="true">${[.25,.5,.75].map(x=>`<span>${eur(round(s.target*x))}</span>`).join('')}</div>
+  <span class="tag ${p.st[0]}">${p.st[1]}</span><p class="mut">${how}</p></div>
+  ${askBox(s,p)}
+  <div class="row"><button data-act="svMove" data-id="${s.id}" data-s="-1">Preleva</button><button class="${p.ask?'':'pri'}" data-act="svMove" data-id="${s.id}" data-s="1">Versa</button></div>
+  <p class="mut" style="margin:16px 0 6px">Versamento rapido</p><div class="seg" style="margin:0">${quick.map(a=>`<button data-act="svAdd" data-id="${s.id}" data-a="${a}">+ ${eur(a)}</button>`).join('')}</div>
+  ${nextQ||pc||nx?`<h2 class="sec">Previsione</h2>${nextQ?`<p>${nextQ}</p>`:''}${pc?`<p>${pc}</p>`:p.left?'<p class="mut">La stima sul tuo ritmo compare dopo un mese.</p>':''}${nx&&nx<1?`<p>Prossima tappa: <b>${eur(round(s.target*nx))}</b>, mancano ${eur(round(s.target*nx-p.b))}.</p>`:''}`:''}
+  ${svChart(s,p)}
+  ${p.left?`<h2 class="sec">Simulatore</h2><div class="graf"><label style="margin:0" for="sim">Se verso (€)</label><div class="row" style="margin-top:0"><input id="sim" inputmode="decimal" autocomplete="off" placeholder="Es. 200"><select id="simp" aria-label="Ogni quanto"><option value="m">al mese</option><option value="w">a settimana</option></select></div><p id="simo" aria-live="polite" style="margin:12px 0 0"><span class="mut">Scrivi una cifra: l'obiettivo non cambia.</span></p></div>`:''}
+  <h2 class="sec">Movimenti<span>${s.moves.length}</span></h2>${ms.map(m=>`<button class="mv" data-act="svMv" data-id="${s.id}" data-m="${m.id}"><span class="tx"><b>${m.a>0?'Versamento':'Prelievo'}</b><span class="mut">${full(parseK(m.d))}${m.note?', '+esc(m.note):''}</span></span><b>${m.a>0?'+':'−'} ${eur(Math.abs(m.a))}</b></button>`).join('')}
+  ${s.start?`<div class="mv"><span class="tx"><b>Cifra di partenza</b></span><b>${eur(s.start)}</b></div>`:''}${ms.length||s.start?'':'<p class="mut">Nessun movimento ancora.</p>'}`;
+}
+function svChart(s,p){
+  if(!s.moves.length) return '';
+  const t=dk(new Date()), a=firstDay(s), e=[endOf(s),t].sort()[1], span=Math.max(1,ddiff(a,e)), W=330, H=140, T=10, L=2, R=W-4;
+  const ds=[...new Set(s.moves.map(m=>m.d))].sort(), top=Math.max(s.target,...ds.map(d=>bal(s,d)))*1.02;
+  const X=d=>L+(R-L)*ddiff(a,d)/span, Y=v=>T+H-Math.max(0,v)/top*H, f=n=>n.toFixed(1);
+  let line=`M${f(X(a))} ${f(Y(s.start))}`; ds.forEach(d=>{line+=`H${f(X(d))}V${f(Y(bal(s,d)))}`}); line+=`H${f(X(t))}`;
+  const id=s.mode==='weeks'?`M${f(X(s.created))} ${f(Y(0))}`+Array.from({length:s.weeks},(_,i)=>`L${f(X(dk(addD(parseK(s.created),i*7+6))))} ${f(Y(weekSum(s,i+1)))}`).join(''):`M${f(X(s.created))} ${f(Y(s.start))}L${f(X(endOf(s)))} ${f(Y(s.target))}`;
+  const q=svPt&&svPt>=a&&svPt<=t?svPt:null;
+  return `<h2 class="sec">Andamento</h2><div class="graf"><p aria-live="polite">${q?`<b>${full(parseK(q))}: ${eur(bal(s,q))}</b>`:'<span class="mut">Tocca il grafico per leggere una data</span>'}</p>
+  <svg viewBox="0 0 ${W} ${T+H+22}" role="img" aria-label="Risparmi nel tempo rispetto al ritmo previsto. I valori sono nell'elenco dei movimenti" data-act="svPt" data-from="${a}" data-n="${span}">
+  <path d="M${L} ${T+H}H${R}" stroke="var(--mut)"/><path d="M${L} ${f(Y(s.target))}H${R}" stroke="var(--line)"/><text x="${L}" y="${f(Y(s.target)+14)}">${eur(s.target)}</text>
+  <path d="${id}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><path d="${line}" fill="none" stroke="var(--c-${s.color})" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="${f(X(q||t))}" cy="${f(Y(bal(s,q||t)))}" r="5" fill="var(--c-${s.color})" stroke="var(--card)" stroke-width="2"/>
+  <text x="${L}" y="${T+H+17}">${fmt(parseK(a),{month:'short',year:'numeric'})}</text><text x="${R}" y="${T+H+17}" text-anchor="end">${fmt(parseK(e),{month:'short',year:'numeric'})}</text></svg>
+  <span class="lg"><span><i style="border-top:3px solid var(--c-${s.color})"></i>I tuoi risparmi</span><span><i style="border-top:2px dashed var(--ink)"></i>Ritmo previsto</span></span></div>`;
+}
+function simulate(){
+  const s=sv(svId), o=$('#simo'), n=parseNum($('#sim').value), w=$('#simp').value==='w', left=plan(s).left;
+  if(!(n>0)){o.innerHTML='<span class="mut">Scrivi una cifra: l\'obiettivo non cambia.</span>';return}
+  const k=Math.ceil(left/n-1e-9); if(k>(w?2600:600)){o.textContent='Con questa cifra servono più di 50 anni.';return}
+  const d=w?addD(new Date(),k*7):addM(new Date(),k), m=mk(d);
+  o.innerHTML=`Arrivi ${A_(m)}<b>${my(m)}</b>, con ${k===1?'1 versamento':k+' versamenti'} ${w?'dalla prossima settimana':'da '+mon(mk(addM(new Date(),1)))}${s.mode==='fixed'?'':late(m,s)}.`;
+}
+document.addEventListener('input',e=>{if(e.target.id==='sim') simulate()});
+document.addEventListener('change',e=>{if(e.target.id==='simp') simulate()});
+// In Oggi: solo i risparmi con una quota ancora da versare
+function savToday(isT){
+  const l=isT?db.sav.filter(s=>!s.archived).map(s=>[s,plan(s)]).filter(([,p])=>p.ask):[];
+  return l.length?`<h2 class="sec">Risparmi</h2>`+l.map(([s,p])=>`<button class="item" data-act="svOpen" data-id="${s.id}">${ico(s)}<span class="tx"><b>${esc(s.name)}</b><span class="mut">Mancano ${eur(p.due)} per ${s.mode==='weeks'?'la '+p.name:mon(p.key)}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join(''):'';
+}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function stepMsg(s,b0){const b=bal(s), x=[...STEPS].reverse().find(x=>b>=s.target*x-.004&&b0<s.target*x-.004); return !x?'':x===1?'Traguardo raggiunto! 🎉':'Tappa del '+x*100+'% superata! 🎉'}
+function addMove(s,a,d,note){
+  const b0=bal(s), m={id:newId(),d,a:round(a),note}; s.moves.push(m); save(); render();
+  toast(stepMsg(s,b0)||(a>0?'Versati ':'Prelevati ')+eur(Math.abs(a)),()=>{s.moves=s.moves.filter(x=>x!==m);save();render()});
+}
+function moveDlg(s,sg,m){
+  const t=dk(new Date());
+  openForm(`<h1>${m?'Modifica '+(sg>0?'versamento':'prelievo'):sg>0?'Versa':'Preleva'}</h1><p class="mut">${esc(s.name)}, ora ${eur(bal(s))}</p>
+  <label>Cifra (€)<input id="q" inputmode="decimal" autocomplete="off" autofocus value="${m?String(Math.abs(m.a)).replace('.',','):''}"></label>
+  <label>Data<input type="date" id="md" max="${t}" value="${m?m.d:t}"></label><label>Nota (facoltativa)<input id="mn" maxlength="80" autocomplete="off" value="${m?esc(m.note):''}"></label>
+  <p id="err" role="alert"></p><div class="row"><button type="button" data-act="close">Annulla</button><button class="pri">${m?'Salva':sg>0?'Versa':'Preleva'}</button></div>${m?'<div class="row"><button type="button" class="bad" id="mdel">Elimina movimento</button></div>':''}`,()=>{
+    const n=parseNum($('#q').value), d=$('#md').value, note=$('#mn').value.trim();
+    if(!(n>0)) return err('Scrivi una cifra maggiore di zero, per esempio 50 o 12,50.'); if(!d||d>t) return err('Scegli una data fino a oggi.');
+    if(bal(s)-(m?m.a:0)+sg*n<-.004) return err('Non puoi prelevare più di quanto hai da parte.');
+    dlg.close(); if(!m) return addMove(s,sg*n,d,note);
+    const b0=bal(s); Object.assign(m,{a:round(sg*n),d,note}); save(); render(); const x=stepMsg(s,b0); if(x) toast(x);
+  });
+  if(m) $('#mdel').onclick=()=>{if(bal(s)-m.a<-.004) return err('Eliminandolo il totale diventerebbe negativo: correggi prima i prelievi.'); if(confirm('Eliminare questo movimento?')){s.moves=s.moves.filter(x=>x!==m);save();dlg.close();render()}};
+}
+const SG=[['auto|macchin','🚗'],['casa|mutu|affitt','🏠'],['vacanz|viagg|ferie','✈️'],['emergenz|imprevist','🛟'],['regal|natale','🎁'],['matrimon|nozze','💍'],['telefon|iphone|cellular','📱'],['compute|pc','💻'],['figli|bimb|bamb','👶'],['stud|universit|master','🎓']];
+const sguess=n=>{const g=SG.find(([x])=>new RegExp('(^|[^a-zà-ù])('+x+')','i').test(n));return g?g[1]:'💰'};
+function savDlg(s){
+  const t=dk(new Date()), v=n=>n?String(n).replace('.',','):'', mode=s?s.mode:'date', Y=new Date().getFullYear()+1;
+  let ic=s?s.icon:'💰', co=s?s.color:COL[db.sav.length%COL.length], own=!!s;
+  openForm(`<h1>${s?'Modifica risparmio':'Nuovo risparmio'}</h1><label>Nome<input id="n" maxlength="80" autocomplete="off" placeholder="Es. Fondo emergenze" value="${s?esc(s.name):''}"></label>
+  <details id="look"><summary><span id="lp">${ico({icon:ic,color:co})}</span>Icona e colore</summary><div class="pick2">${COL.map(c=>`<button type="button" data-col="${c}" aria-label="${c}" aria-pressed="${c===co}"><i style="--c:var(--c-${c})"></i></button>`).join('')}</div><div class="pick2">${ICO.map(x=>`<button type="button" data-ic="${x}" aria-pressed="${x===ic}">${x}</button>`).join('')}</div></details>
+  <label ${mode==='weeks'&&s?'hidden':''}>Come vuoi risparmiare<select id="sm"><option value="date">Entro una data</option><option value="fixed">Quota fissa ogni mese</option>${s&&mode!=='weeks'?'':'<option value="weeks">Sfida a crescere, ogni settimana</option>'}</select></label>
+  <div data-m="date fixed"><label>Cifra da raggiungere (€)<input id="tg" inputmode="decimal" autocomplete="off" placeholder="Es. 2000" value="${s&&mode!=='weeks'?v(s.target):''}"></label></div>
+  <div data-m="date"><label>Entro il<input type="date" id="dl" min="${t}" value="${s&&s.deadline||Y+'-12-31'}"></label></div>
+  <div data-m="fixed"><label>Quota al mese (€)<input id="qt" inputmode="decimal" autocomplete="off" placeholder="Es. 150" value="${s?v(s.quota):''}"></label></div>
+  <div data-m="date fixed"><label>Già da parte (€, facoltativo)<input id="st" inputmode="decimal" autocomplete="off" value="${s?v(s.start):''}"></label></div>
+  <div data-m="weeks"><div class="row" style="margin-top:0"><label>Aumento a settimana (€)<input id="sp" inputmode="decimal" autocomplete="off" value="${s&&s.step?v(s.step):'1'}"></label><label>Settimane<input id="wk" inputmode="numeric" autocomplete="off" value="${s&&s.weeks||52}"></label></div>${s?'':`<label>Inizio<input type="date" id="sd" min="${t}" value="${t}"></label>`}</div>
+  <p class="mut" id="pv"></p><p id="err" role="alert"></p><div class="row"><button type="button" data-act="close">Annulla</button><button class="pri">Salva</button></div>
+  ${s?`<div class="row"><button type="button" id="sarch">${s.archived?'Riattiva':'Archivia'}</button><button type="button" class="bad" id="sdel">Elimina</button></div>`:''}`,()=>{
+    const o=read(); if(typeof o==='string') return err(o); let x=s;
+    if(s) Object.assign(s,o); else{x={id:newId(),created:o.mode==='weeks'?$('#sd').value||t:t,moves:[],archived:false,skip:null,...o};db.sav.push(x);svId=x.id;tab='risparmi';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+    save(); dlg.close(); render(); scrollTo(0,0);
+  });
+  const read=()=>{
+    const o={name:$('#n').value.trim(),icon:ic,color:co,mode:$('#sm').value,deadline:null,quota:null,step:null,weeks:null,start:0}, N=id=>parseNum($(id).value);
+    if(!o.name) return 'Dai un nome al risparmio.';
+    if(o.mode==='weeks'){o.step=N('#sp');o.weeks=N('#wk'); if(!(o.step>0)) return 'Scrivi di quanto aumenta ogni settimana.'; if(!Number.isInteger(o.weeks)||o.weeks<2||o.weeks>260) return 'Le settimane devono essere un numero intero tra 2 e 260.'; o.target=weekSum(o,o.weeks); return o}
+    o.target=N('#tg'); if(!(o.target>0)) return 'Scrivi la cifra da raggiungere, per esempio 2000.';
+    if($('#st').value.trim()){o.start=N('#st'); if(isNaN(o.start)) return 'La cifra già da parte non è un numero valido.'}
+    if(o.start>=o.target&&!s) return 'Hai già raggiunto questa cifra: scegline una più alta.';
+    if(s&&round(bal(s)-s.start+o.start)<0) return 'Con questa cifra di partenza il totale diventerebbe negativo.';
+    if(o.mode==='date'){o.deadline=$('#dl').value; if(!o.deadline||(o.deadline<=t&&!(s&&o.deadline===s.deadline))) return 'Scegli una data futura.'}
+    else{o.quota=N('#qt'); if(!(o.quota>0)) return 'Scrivi la quota mensile.'; if((o.target-o.start)/o.quota>600) return 'Con questa quota servono più di 50 anni: alzala un po\'.'}
+    return o;
+  };
+  const upd=()=>{
+    const m=$('#sm').value; dlg.querySelectorAll('[data-m]').forEach(e=>e.hidden=!e.dataset.m.split(' ').includes(m));
+    $('#lp').innerHTML=ico({icon:ic,color:co}); dlg.querySelectorAll('[data-ic]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ic===ic)); dlg.querySelectorAll('[data-col]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.col===co));
+    const nm=$('#n').value; let o; if(!nm.trim()) $('#n').value='x'; o=read(); if(!nm.trim()) $('#n').value=nm;
+    let tx=''; if(typeof o!=='string'){const x={created:t,moves:[],...(s?{created:s.created,moves:s.moves}:{}),...o,skip:null}, p=plan(x); tx=m==='weeks'?`In totale ${eur(o.target)}. L'ultima settimana versi ${eur(round(o.step*o.weeks))}.`:!p.left?'':m==='date'?(p.over?'':`Servono circa ${eur(p.per)} al mese.`):`Arrivi ${A_(p.arr)}${my(p.arr)}.`}
+    $('#pv').textContent=tx;
+  };
+  $('#sm').value=mode; $('#sm').onchange=upd; dlg.querySelector('form').oninput=e=>{if(e.target.id==='n'&&!own) ic=sguess(e.target.value); upd()};
+  dlg.querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{ic=b.dataset.ic;own=true;upd()}); dlg.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{co=b.dataset.col;upd()});
+  if(s){$('#sarch').onclick=()=>{s.archived=!s.archived;save();dlg.close();svId=null;render()}; $('#sdel').onclick=()=>{if(confirm('Eliminare "'+s.name+'" e tutti i suoi movimenti? Non si può annullare.')){db.sav=db.sav.filter(x=>x!==s);svId=null;save();dlg.close();render()}}}
+  upd();
+}
+function cleanSav(l,isD){
+  const seen=new Set(), pos=n=>Number.isFinite(n)&&n>0;
+  return l.map(s=>{
+    if(!s||!/^[a-z0-9]+$/.test(s.id)||seen.has(s.id)||typeof s.name!=='string'||!isD(s.created)||!pos(s.target)||!(s.mode==='date'?isD(s.deadline):s.mode==='fixed'?pos(s.quota):s.mode==='weeks'&&pos(s.step)&&Number.isInteger(s.weeks)&&s.weeks>1&&s.weeks<=260)) throw Error('formato');
+    seen.add(s.id);
+    return {id:s.id,created:s.created,moves:(Array.isArray(s.moves)?s.moves:[]).filter(m=>m&&/^[a-z0-9]+$/.test(m.id)&&isD(m.d)&&Number.isFinite(m.a)&&m.a).map(m=>({id:m.id,d:m.d,a:m.a,note:String(m.note||'')})),
+      archived:!!s.archived,skip:typeof s.skip==='string'?s.skip:null,name:s.name,icon:ICO.includes(s.icon)?s.icon:'💰',color:COL.includes(s.color)?s.color:COL[0],mode:s.mode,
+      deadline:s.mode==='date'?s.deadline:null,quota:s.mode==='fixed'?s.quota:null,step:s.mode==='weeks'?s.step:null,weeks:s.mode==='weeks'?s.weeks:null,start:pos(s.start)?s.start:0,target:s.target};
+  });
+}
 // Controlla e ripulisce i dati, sia salvati sia importati
 function clean(x){
   if(!x||!Array.isArray(x.goals)||!x.log||typeof x.log!=='object') throw Error('formato');
   const isD=k=>typeof k==='string'&&/^\d{4}-\d\d-\d\d$/.test(k), arr=a=>Array.isArray(a)?a:[];
-  const out={goals:[],log:{},notes:{},backup:typeof x.backup==='string'?x.backup:null,snooze:isD(x.snooze)?x.snooze:null}, seen=new Set();
+  const out={goals:[],log:{},notes:{},sav:cleanSav(arr(x.sav),isD),backup:typeof x.backup==='string'?x.backup:null,snooze:isD(x.snooze)?x.snooze:null}, seen=new Set();
   for(const [k,v] of Object.entries(x.notes||{})) if(isD(k)&&typeof v==='string'&&v.trim()) out.notes[k]=v;
   for(const g of x.goals){
     if(!g||!/^[a-z0-9]+$/.test(g.id)||seen.has(g.id)||typeof g.name!=='string'||!ORD.includes(g.freq)||!['check','num'].includes(g.type)||!/^\d{4}-\d\d-\d\d$/.test(g.created)) throw Error('formato');
@@ -216,7 +403,7 @@ function clean(x){
   }
   return out;
 }
-let db={goals:[],log:{},notes:{},backup:null,snooze:null}, broken=false;
+let db={goals:[],log:{},notes:{},sav:[],backup:null,snooze:null}, broken=false;
 try{const raw=localStorage.getItem(KEY); if(raw) db=clean(JSON.parse(raw));}catch(e){broken=true}
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify(db));broken=false}
@@ -283,7 +470,7 @@ function paused(g,k){
   return c*2>=n;
 }
 let fx=null, ringP=null; // obiettivo appena completato e ultima posizione dell'anello, per le animazioni
-let toastT; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+let toastT; function toast(m,undo){const t=$('#toast');t.textContent=m;t.classList.toggle('act',!!undo);if(undo){const b=document.createElement('button');b.textContent='Annulla';b.onclick=()=>{t.classList.remove('on');undo()};t.append(b)}t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),undo?5000:2600)}
 function setVal(g,k,v){
   const gv=viewK(g,k), was=done(gv,k), full=tab==='oggi'&&dayInfo(dk(day)).t==='ok';
   if(v>0) db.log[g.id][k]=round(v); else delete db.log[g.id][k];
@@ -329,22 +516,22 @@ function vOggi(){
   let h=`<div class="top"><button class="sq" data-act="prev" aria-label="Giorno precedente">‹</button><div style="text-align:center"><h1>${isT?'Oggi':cap(fmt(day,{weekday:'long'}))}</h1><span class="mut">${fmt(day,{weekday:isT?'long':undefined,day:'numeric',month:'long',year:'numeric'})}</span></div><button class="sq" data-act="next" aria-label="Giorno successivo" ${isT?'disabled':''}>›</button></div>`;
   if(!isT) h+='<p style="text-align:center"><button data-act="today">Torna a oggi</button></p>';
   if(act.length) h+=weekStrip(k);
-  if(!act.length) return h+'<div class="empty"><p style="font-size:48px;margin:0">🎯</p><p>Non hai ancora obiettivi attivi.</p><button class="pri" data-act="new">Crea un obiettivo</button></div>';
+  if(!act.length) return remind()+h+savToday(isT)+'<div class="empty"><p style="font-size:48px;margin:0">🎯</p><p>Non hai ancora obiettivi attivi.</p><button class="pri" data-act="new">Crea un obiettivo</button></div>';
   const w=wk(day), M=mk(day), Y=yk(day), pz=act.filter(g=>pauseAt(g,k)), go=l=>l.filter(g=>!pauseAt(g,k));
   const sec=(t,l,x)=>l.length?`<h2 class="sec">${t}<span>${l.filter(g=>done(g,x)).length} di ${l.length}</span></h2>`+l.map(g=>item(g,x)).join(''):'';
   const more=(t,l,key)=>l.length?`<details ${l.some(g=>val(g,key(g))>0)?'open':''}><summary>${t} (${l.length})</summary>${l.map(g=>item(g,key(g))).join('')}</details>`:'';
   const td=go(ds).filter(g=>planned(g,k)), rest=go(act).filter(g=>g.freq!=='day').map(g=>[g,FQ[g.freq].f(day)]);
   h=remind()+h+hero(td.map(g=>[g,k]),rest,isT)+sec(isT?'Da fare oggi':'Giornalieri',td,k)+sec('Settimana '+weekTx(w),go(act.filter(g=>g.freq==='week')),w)
    +sec(cap(fmt(day,{month:'long',year:'numeric'})),go(ms),M)+sec('Anno '+Y,go(ys),Y)
-   +noteBox(k)+more(isT?'Non previsti oggi':'Non previsti in questo giorno',go(ds).filter(g=>!planned(g,k)),()=>k)+more('In pausa',pz,g=>FQ[g.freq].f(day));
+   +savToday(isT)+noteBox(k)+more(isT?'Non previsti oggi':'Non previsti in questo giorno',go(ds).filter(g=>!planned(g,k)),()=>k)+more('In pausa',pz,g=>FQ[g.freq].f(day));
   return h;
 }
 const noteBox=k=>`<button class="note" data-act="note" data-k="${k}">${db.notes[k]?'<b>Nota del giorno</b>'+esc(db.notes[k]):'<span class="mut">Aggiungi una nota per questo giorno</span>'}</button>`;
 // Avviso se l'ultimo backup (o il primo obiettivo, se non ce n'è mai stato uno) ha almeno 7 giorni
 function remind(){
-  if(!db.goals.length||broken) return '';
+  if((!db.goals.length&&!db.sav.length)||broken) return '';
   const t=new Date(), b=db.backup&&!isNaN(new Date(db.backup))?dk(new Date(db.backup)):null;
-  const ref=b||db.goals.flatMap(g=>[g.created,...g.phases.map(p=>p.from),...Object.keys(db.log[g.id]).filter(k=>k.length===10)]).sort()[0];
+  const ref=b||db.goals.flatMap(g=>[g.created,...g.phases.map(p=>p.from),...Object.keys(db.log[g.id]).filter(k=>k.length===10)]).concat(db.sav.map(firstDay)).sort()[0];
   if(ref>dk(addD(t,-7))||(db.snooze&&db.snooze>dk(t))) return '';
   return `<div class="warn"><p><b>${b?'L\'ultimo backup è del '+full(parseK(b)):'Non hai ancora fatto un backup'}.</b> I dati sono solo su questo telefono.</p><div class="row"><button data-act="snooze">Più tardi</button><button class="pri" data-act="export">Esporta ora</button></div></div>`;
 }
@@ -487,7 +674,7 @@ function vBackup(){
   <div class="row"><button data-act="import">Ripristina da file</button></div>`;
 }
 function render(){
-  main.innerHTML=(broken?'<p style="color:var(--bad)">I dati salvati non sono leggibili. Ripristina un backup prima di aggiungere altro.</p>':'')+({oggi:vOggi,obiettivi:vObiettivi,storico:vStorico,backup:vBackup})[tab]();
+  main.innerHTML=(broken?'<p style="color:var(--bad)">I dati salvati non sono leggibili. Ripristina un backup prima di aggiungere altro.</p>':'')+({oggi:vOggi,obiettivi:vObiettivi,risparmi:vRisparmi,storico:vStorico,backup:vBackup})[tab]();
   document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   const a=$('.arc'); if(a){a.getBoundingClientRect(); a.style.opacity=1; a.style.strokeDashoffset=a.dataset.to; if(ringP===0) a.style.opacity=0}
 }
@@ -587,21 +774,25 @@ const acts={
     const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:'application/json'}));
     a.href=u;a.download='obiettivi-backup-'+dk(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),10000);
   },
+  svOpen(b){svId=b.dataset.id;svPt=null;tab='risparmi';setTimeout(()=>scrollTo(0,0))}, svBack(){svId=null;svPt=null}, svNew(){savDlg()}, svEdit(b){savDlg(sv(b.dataset.id))},
+  svAdd(b){addMove(sv(b.dataset.id),+b.dataset.a,dk(new Date()),'')}, svSkip(b){const s=sv(b.dataset.id);s.skip=plan(s).key;save()},
+  svMove(b){moveDlg(sv(b.dataset.id),+b.dataset.s)}, svMv(b){const s=sv(b.dataset.id),m=s.moves.find(m=>m.id===b.dataset.m);moveDlg(s,m.a>0?1:-1,m)},
+  svPt(b,e){const q=b.getBoundingClientRect(),n=+b.dataset.n,i=Math.round(((e.clientX-q.left)/q.width*330-2)/324*n),t=dk(new Date()),d=dk(addD(parseK(b.dataset.from),Math.max(0,Math.min(n,i))));svPt=d>t?t:d},
   import(){$('#file').click()}
 };
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-act]'); if(!b) return;
-  if(b.dataset.tab){tab=b.dataset.tab;if(tab==='storico'){cur=new Date();sel=null;bar=null;ph=null;hday=dk(cur)}render();scrollTo(0,0);return}
+  if(b.dataset.tab){tab=b.dataset.tab;if(tab==='storico'){cur=new Date();sel=null;bar=null;ph=null;hday=dk(cur)}if(tab==='risparmi'){svId=null;svPt=null}render();scrollTo(0,0);return}
   const a=b.dataset.act; if(!a) return;
   acts[a](b,e);
-  if(!['new','edit','close','log','import','note','pause'].includes(a)) render();
+  if(!['new','edit','close','log','import','note','pause','svNew','svEdit','svMove','svMv'].includes(a)) render();
 });
 document.addEventListener('change',e=>{if(e.target.id==='sel'){sel=e.target.value||null;bar=null;ph=null;cur=new Date();hday=dk(cur);render()}
   if(e.target.id==='ph'){ph=e.target.value===''?null:+e.target.value;bar=null;cur=refD(selV());render()}});
 $('#file').onchange=async e=>{
   const f=e.target.files[0]; e.target.value=''; if(!f) return;
   let x; try{x=clean(JSON.parse(await f.text()))}catch(_){alert('Questo file non è un backup valido. I tuoi dati non sono cambiati.');return}
-  if(confirm('Ripristinare '+x.goals.length+' obiettivi? I dati attuali verranno sostituiti.')){db=x;sel=null;ph=null;save();render()}
+  if(confirm('Ripristinare '+x.goals.length+' obiettivi e '+x.sav.length+' risparmi? I dati attuali verranno sostituiti.')){db=x;sel=null;ph=null;save();render()}
 };
 // Dopo la mezzanotte, riaprendo l'app si passa al nuovo giorno
 document.addEventListener('visibilitychange',()=>{const n=dk(new Date());if(!document.hidden&&n!==today){if(dk(day)===today)day=new Date();if(hday===today){hday=n;cur=new Date()}today=n;render()}});
